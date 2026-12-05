@@ -116,30 +116,6 @@ See [`./examples/urllib3_monkeypatched.py`] for a working example.
 ```python
 import requests
 
-from urllib3_pqc_monitor import patch_urllib3
-
-
-def my_callback(tls_details: TLSDetails | None) -> None:
-    if tls_details:
-        print(tls_details)
-
-
-def main():
-    requests.get("https://example.com")
-
-
-if __name__ == "__main__":
-    patch_urllib3()  # auto patch
-    set_callback(my_callback)  # <---- This
-    main()
-```
-
-Alternatively, instead of reading `response.raw.tls_details`, you can also use
-a callback function like so:
-
-```python
-import requests
-
 from urllib3_pqc_monitor import patch_urllib3, set_callback, TLSDetails
 
 
@@ -155,6 +131,30 @@ def main():
 
 if __name__ == "__main__":
     patch_urllib3()  # auto patch
+    main()
+```
+
+Alternatively, instead of reading `response.raw.tls_details`, you can also use
+a callback function like so:
+
+```python
+import requests
+
+from urllib3_pqc_monitor import patch_urllib3
+
+
+def my_callback(tls_details: TLSDetails | None) -> None:
+    if tls_details:
+        print(tls_details)
+
+
+def main():
+    requests.get("https://example.com")
+
+
+if __name__ == "__main__":
+    patch_urllib3()  # auto patch
+    set_callback(my_callback)  # <---- This
     main()
 ```
 
