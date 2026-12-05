@@ -92,7 +92,10 @@ set_callback(my_callback) # call this
 ## TODO
 
 - `requests` support
-- Ability to detect non-quantum safe connections
+- Ability to flag non-quantum safe connections out of the box.
+  Currently this requires users to set their own policy/detection
+  logics as `urllib3-pqc-monitor` doesn't know what is and what isn't
+  post-quantum safe.
 - Out of the box monkeypatching support (ability to run e.g., `urllib3_pqc_monitor.patch_urllib3()`)
 - **Official** ability to monitor anything that uses `SSLSocket` instead of only
   urllib3 support. Currently it should in theory work but isn't officially
