@@ -1,6 +1,6 @@
 [project]
 name = "urllib3-pqc-monitor"
-version = "0.1.0.dev1"
+version = "0.1.0a1"
 description = "Extension for urllib3 for monitoring post-quantum safety of a project."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -27,12 +27,21 @@ classifiers = [
 ]
 dependencies = [
   "urllib3>=2,<3",
+  "wrapt>=2",
 ]
 
 [project.urls]
 Homepage = "https://github.com/NyanKiyoshi/urllib3-pqc-monitor"
 Issues = "https://github.com/NyanKiyoshi/urllib3-pqc-monitor/issues/"
 Repository = "https://github.com/NyanKiyoshi/urllib3-pqc-monitor/"
+
+[dependency-groups]
+dev = [
+  "pytest>=9.2.0",
+  "requests>=2.34.2",
+  "ruff>=0.17.5",
+  "trustme>=1.2.1",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
