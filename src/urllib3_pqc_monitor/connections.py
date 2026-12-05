@@ -42,7 +42,7 @@ class AuditedHTTPSConnection(HTTPSConnection):
             )
             ssl_context.load_default_certs()
 
-        # Python 3.15 added TLS information but we need to support 3.10+
+        # Python 3.15 added TLS information but we need to support 3.11+
         # thus we can't use it
         # (https://github.com/python/cpython/commit/6401823db3fb9549352da8c1d487725828dbdeff)
         ssl_context._msg_callback = TLSContextHandler.observe_tls
@@ -50,7 +50,14 @@ class AuditedHTTPSConnection(HTTPSConnection):
         super().__init__(host, port, ssl_context=ssl_context, **kwargs)
 
     def connect(self):
+        # Clear old value if any was set, as the `super().connect()` may fail
+        # (timeouts and other connection errors) thus we could end up with the
+        # caller thinking that non-null `tls_details` are fresh while they
+        # may be actually stale
+        self.tls_details = None
+
         super().connect()
+
         sock: ssl.SSLSocket = self.sock
         self.tls_details = TLSDetails(
             host=self.host,

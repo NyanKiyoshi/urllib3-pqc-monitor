@@ -1,5 +1,5 @@
 import dataclasses
-from typing import Callable
+from collections.abc import Callable
 
 from .tls_parameters import TLS_GROUPS, TLS_SIGNATURE_SCHEMES
 
