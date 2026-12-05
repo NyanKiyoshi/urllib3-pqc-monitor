@@ -1,6 +1,6 @@
 [project]
 name = "urllib3-pqc-monitor"
-version = "0.1.0.dev0"
+version = "0.1.0.dev1"
 description = "Extension for urllib3 for monitoring post-quantum safety of a project."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -30,10 +30,9 @@ dependencies = [
 ]
 
 [project.urls]
-Documentation = "https://pytest-django-queries.readthedocs.io/"
-Homepage = "https://github.com/NyanKiyoshi/pytest-django-queries/"
-Issues = "https://github.com/NyanKiyoshi/pytest-django-queries/issues/"
-Repository = "https://github.com/NyanKiyoshi/pytest-django-queries/"
+Homepage = "https://github.com/NyanKiyoshi/urllib3-pqc-monitor"
+Issues = "https://github.com/NyanKiyoshi/urllib3-pqc-monitor/issues/"
+Repository = "https://github.com/NyanKiyoshi/urllib3-pqc-monitor/"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
