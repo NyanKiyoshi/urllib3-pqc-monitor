@@ -1,0 +1,12 @@
+The files in this directory are available under the Creative Commons CC0 1.0
+Universal Public Domain Dedication:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The TLS parameter data comes from the IANA protocol registries. IANA and the
+IETF state that their applicable rights in those registries are subject to
+CC0 1.0. Their statement, including its limitations and disclaimer, is at:
+https://www.iana.org/help/licensing-terms
+
+To the extent that the urllib3-pqc-monitor contributors have copyright or
+related rights in the files in this directory, they dedicate those rights to
+the public domain under CC0 1.0.
