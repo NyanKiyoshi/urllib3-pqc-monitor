@@ -51,8 +51,16 @@ jobs:
           retention-days: 5
 
   publish:
+    if: >-
+      github.event_name == 'release'
+        || (
+            github.event_name == 'workflow_dispatch'
+            && github.event.inputs.pypi_repo == 'pypi'
+        )
     runs-on: ubuntu-26.04
-    environment: publish-pypi
+    environment:
+      name: publish-pypi
+      deployment: false
 
     needs:
       - build
@@ -68,18 +76,31 @@ jobs:
           path: dist
 
       - name: Publish to PyPI
-        if: >-
-          github.event_name == 'release'
-            || (
-                github.event_name == 'workflow_dispatch'
-                && github.event.inputs.pypi_repo == 'pypi'
-            )
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 
+  publish-testpypi:
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      && github.event.inputs.pypi_repo == 'testpypi'
+    runs-on: ubuntu-26.04
+    environment:
+      name: publish-testpypi
+      deployment: false
+
+    needs:
+      - build
+
+    permissions:
+      id-token: write # Required for PyPI trusted publishing
+
+    steps:
+      - name: Download source distributions and wheels
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist
+
       - name: Publish to TestPyPI
-        if: >-
-          github.event_name == 'workflow_dispatch'
-          && github.event.inputs.pypi_repo == 'testpypi'
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           repository-url: https://test.pypi.org/legacy/
