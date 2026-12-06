@@ -1,7 +1,7 @@
 # `urllib3-pqc-monitor`
 
 Extension for urllib3 which allows to audit & monitor a project's overall
-post-quantum readiness by allowing to analyze the TLS connection.
+post-quantum readiness by allowing to analyze outgoing TLS connections.
 
 ## Features
 
@@ -16,8 +16,8 @@ post-quantum readiness by allowing to analyze the TLS connection.
 
 It detects:
 
-- The signature algorithm used for certificate-based client authentication
-  - available under `tls_details.client_signature_scheme_name`
+- The signature algorithm used for certificate-based client authentication - available
+  under `tls_details.client_signature_scheme_name`
 - The signature algorithm used by the server to complete the TLS handshake
   (such as `ecdsa_secp256r1_sha256`) - available under
   `tls_details.server_signature_scheme_name`
@@ -42,9 +42,7 @@ $ pip install urllib3-pqc-monitor
 
 Then, you'll need to replace urllib's `HTTPSConnection` with this project's extended
 version, how to do it depends on how your application uses urllib3 and on your
-actual needs.
-
-Here are some examples:
+actual needs. Here are some examples:
 
 ### Using urllib3's PoolManager
 
@@ -80,7 +78,8 @@ TLS details without having to change how urllib3 is actually being invoked.
 
 So:
 
-1. Call `urllib3_pqc_monitor.patch_urllib3()` before making requests.
+1. Call `urllib3_pqc_monitor.patch_urllib3()` during initialization (as early
+   as possible)
 2. Configure a callback using `urllib3_pqc_monitor.set_callback(<a-callback-here>)`
 
 The callback receives a `urllib3_pqc_monitor.TLSDetails` object.
@@ -103,7 +102,7 @@ patch_urllib3()
 The patch applies to new connections constructed through urllib3's HTTPS
 connection references, including those created by existing pools. It cannot
 replace connections or direct imports of `HTTPSConnection` made before the
-patch.
+patch thus you must ensure you call `patch_urllib3` as early as possible.
 
 See [`./examples/urllib3_monkeypatched.py`] for a working example.
 

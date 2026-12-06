@@ -53,7 +53,7 @@ class DefaultHTTPRequestHandler(BaseHTTPRequestHandler):
 
 class HTTPSTestServer:
     """
-    An HTTPS server with TLS SNI.
+    A TLS HTTPS server (no SNI).
 
     Sample usage:
 
