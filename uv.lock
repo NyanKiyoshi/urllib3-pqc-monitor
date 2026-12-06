@@ -472,7 +472,7 @@ wheels = [
 
 [[package]]
 name = "urllib3-pqc-monitor"
-version = "0.1.0.dev1"
+version = "0.1.0a1"
 source = { editable = "." }
 dependencies = [
     { name = "urllib3" },
