@@ -6,6 +6,7 @@ import urllib3.connectionpool
 import wrapt
 
 from urllib3_pqc_monitor import AuditedHTTPSConnection, patch_urllib3, unpatch_urllib3
+from urllib3_pqc_monitor.tls_parameters import TLS_GROUPS, TLS_SIGNATURE_SCHEMES
 
 
 def expected_tls_details_dict(host: str, port: int) -> dict:
@@ -19,12 +20,12 @@ def expected_tls_details_dict(host: str, port: int) -> dict:
             "TLSv1.3",
             256,
         ),
-        "key_share_group": 4588,
-        "server_signature_scheme": 1027,
+        "key_share_group_id": 4588,
+        "key_share_group": TLS_GROUPS[4588],
+        "server_signature_scheme_id": 1027,
+        "server_signature_scheme": TLS_SIGNATURE_SCHEMES[1027],
+        "client_signature_scheme_id": None,
         "client_signature_scheme": None,
-        "key_share_group_name": "X25519MLKEM768",
-        "server_signature_scheme_name": "ecdsa_secp256r1_sha256",
-        "client_signature_scheme_name": None,
     }
 
 

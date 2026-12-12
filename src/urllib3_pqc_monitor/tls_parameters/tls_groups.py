@@ -23,7 +23,7 @@ class TLSGroup:
 
         # Should never occur
         if self.pqc_state is None:
-            raise AssertionError("Unexpected PCQ state vaule: null")
+            raise AssertionError("Unexpected PCQ state value: null")
         return True, self.pqc_state
 
 
