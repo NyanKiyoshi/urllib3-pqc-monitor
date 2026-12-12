@@ -4,6 +4,8 @@ This example uses automatic monkeypatching support for ``requests``.
 Example usage: python3 ./requests_monkeypatched.py google.com:443 example.com
 """
 
+from pprint import pformat
+
 import requests
 from _base import parse_args
 
@@ -17,7 +19,7 @@ def main(args=None):
         response = requests.get(f"https://{addr}", allow_redirects=False)
         print(
             f"[{addr}] HTTP {response.status_code} ({response.url}):",
-            response.raw.tls_details.asdict(),
+            pformat(response.raw.tls_details.asdict()),
         )
 
 

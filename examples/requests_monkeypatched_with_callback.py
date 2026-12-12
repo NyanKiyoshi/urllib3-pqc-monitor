@@ -6,6 +6,8 @@ but uses a callback instead of `response.raw.tls_details` (unlike
 Example usage: python3 ./requests_monkeypatched_with_callback.py example.com
 """
 
+from pprint import pformat
+
 import requests
 from _base import parse_args
 
@@ -14,7 +16,7 @@ from urllib3_pqc_monitor import TLSDetails, patch_urllib3, set_callback
 
 def my_callback(tls_details: TLSDetails | None) -> None:
     if tls_details:
-        print("Details:", tls_details.asdict())
+        print("Details:", pformat(tls_details.asdict()))
 
 
 def main(args=None):

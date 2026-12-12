@@ -5,6 +5,8 @@ urllib3.
 Example usage: python3 ./without_monkeypatch.py google.com:443 example.com cloudflare.com
 """
 
+from pprint import pformat
+
 import urllib3
 from _base import parse_args
 
@@ -23,7 +25,7 @@ def main(args=None):
         response = http.request("GET", f"https://{addr}", redirect=False)
         print(
             f"[{addr}] HTTP {response.status} ({response.url}):",
-            response.tls_details.asdict(),
+            pformat(response.tls_details.asdict()),
         )
 
 

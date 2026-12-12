@@ -65,9 +65,9 @@ class AuditedHTTPSConnection(HTTPSConnection):
             server_hostname=sock.server_hostname,
             version=sock.version(),
             cipher=sock.cipher(),
-            key_share_group=getattr(sock, "_observed_tls_group", None),
-            server_signature_scheme=getattr(sock, "_observed_tls_server_sig", None),
-            client_signature_scheme=getattr(sock, "_observed_tls_client_sig", None),
+            key_share_group_id=getattr(sock, "_observed_tls_group", None),
+            server_signature_scheme_id=getattr(sock, "_observed_tls_server_sig", None),
+            client_signature_scheme_id=getattr(sock, "_observed_tls_client_sig", None),
         )
 
         if self.tls_details_callback is not None:
